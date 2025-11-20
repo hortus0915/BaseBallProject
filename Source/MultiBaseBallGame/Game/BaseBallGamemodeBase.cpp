@@ -35,7 +35,7 @@ void ABaseBallGamemodeBase::BeginPlay()
 {
 	Super::BeginPlay();
 	SecretNumberString = GenerateSecretNumber();
-	
+
 }
 
 void ABaseBallGamemodeBase::Tick(float DeltaTime)
@@ -342,6 +342,9 @@ FString ABaseBallGamemodeBase::GenerateSecretNumber()
 		Out.Append(FString::FromInt(N[Index]));
 		N.RemoveAt(Index);
 	}
+
+	UE_LOG(LogTemp, Error, TEXT(" Secret Number : %s"), *Out);
+
 	return Out;
 }
 
